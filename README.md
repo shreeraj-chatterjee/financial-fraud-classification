@@ -21,6 +21,7 @@ This project was built iteratively, starting from a basic baseline and evolving 
 5. **GraphSAGE (`graphsage_fraud_model.ipynb`):** Transitioned from transductive to **inductive learning**, allowing the model to generate embeddings for entirely unseen transactions without rebuilding the entire graph.
 6. **GraphSAGE + Mini-Batching (`graphsage_mini_batch.ipynb`):** Implemented PyTorch Geometric's `NeighborLoader` to enable mini-batch training. This makes the architecture scalable to massive, out-of-core production datasets.
 7. **GraphSAGE + Radius Search (`graphsage_radius_search.ipynb`):** Replaced KNN graph construction with a FAISS-powered **Capped Radius (Epsilon) Search**. This prevents the artificial connection of isolated anomalous nodes, resulting in the highest AUC-ROC of the project.
+8. **XGBoost tabular baseline (`xgboost_fraud_baseline.ipynb`):** Same 70/15/15 stratified split and validation PR threshold tuning as the GNN runs, for head-to-head comparison without graph features. (Ensemble tuning lives in `graphsage_xgboost_ensemble.ipynb`.)
 
 ## Results Summary
 
@@ -35,6 +36,7 @@ This project was built iteratively, starting from a basic baseline and evolving 
 | GraphSAGE (Inductive) | 99.94% | 0.90 | 0.75 | 0.8235 | 0.88 |
 | **GraphSAGE (Mini-Batch)** | **99.95%** | **0.90** | **0.77** | **0.8321** | 0.94 |
 | **GraphSAGE (Radius)** | 99.94% | 0.85 | 0.77 | 0.8085 | **0.96** |
+| **XGBoost (tabular)** | 99.95% | 0.88 | 0.80 | **0.8369** | 0.9536 |
 
 *\* The early GCN models were evaluated on a heavily undersampled dataset (5:1 ratio), artificially inflating the F1 score. All subsequent models were evaluated on the true, real-world 577:1 distribution to reflect actual production viability.*
 
