@@ -36,13 +36,16 @@ This project was built iteratively, starting from a basic baseline and evolving 
 | GraphSAGE (Inductive) | 99.94% | 0.90 | 0.75 | 0.8235 | 0.88 |
 | **GraphSAGE (Mini-Batch)** | **99.95%** | **0.90** | **0.77** | **0.8321** | 0.94 |
 | **GraphSAGE (Radius)** | 99.94% | 0.85 | 0.77 | 0.8085 | **0.96** |
-| **XGBoost (tabular)** | 99.95% | 0.88 | 0.80 | **0.8369** | 0.9536 |
+| XGBoost (tabular) † | 99.94% | 0.89 | 0.73 | 0.8000 | 0.9511 |
 
 *\* The early GCN models were evaluated on a heavily undersampled dataset (5:1 ratio), artificially inflating the F1 score. All subsequent models were evaluated on the true, real-world 577:1 distribution to reflect actual production viability.*
+
+*† XGBoost test metrics reproduced in [`xgboost_fraud_baseline.ipynb`](notebooks/xgboost_fraud_baseline.ipynb) (same 70/15/15 stratified split, `random_state=42`, validation PR max-F1 threshold as the GNN notebooks).*
 
 ### Key Takeaways
 * **Best Business KPI:** The **GraphSAGE (Mini-Batch)** model achieved the highest F1-Score (0.8321). In a production setting, this configuration currently offers the best mathematical trade-off between catching fraud and minimizing false positives for legitimate customers.
 * **Best Structural Separability:** The **GraphSAGE (Radius Search)** model achieved an exceptional AUC-ROC of 0.9615. By only connecting transactions within a strict feature distance, it successfully isolated anomalous fraud patterns, proving to be the most structurally sound approach.
+* **GNN vs XGBoost (paper comparison):** Under the shared evaluation protocol, **GraphSAGE (Mini-Batch)** beats the tabular XGBoost baseline on **F1** (0.8321 vs 0.8000), **precision** (0.9048 vs 0.8852), and **recall** (0.7703 vs 0.7297). **XGBoost** remains higher on **AUC-ROC** (0.9511 vs 0.9400), i.e. ranking strength vs threshold-tuned alerts.
 
 ## Tech Stack
 * **Deep Learning:** PyTorch, PyTorch Geometric (PyG)
