@@ -9,6 +9,7 @@ faiss-cpu
 numpy
 pandas
 scikit-learn
+xgboost
 
 # Visualization
 matplotlib
